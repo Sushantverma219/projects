@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>my_website</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="/VERMA_TECH">VERMA_TECH</a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+
+        <li class="nav-item">
+          <a class="nav-link active" href="/Home">Home</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="/About">About</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="/Contact">Contact</a>
+        </li>
+        {% if not 'user' in session %}
+        <li class="nav-item">
+          <a class="nav-link btn btn-outline-light px-3 ms-2" href="/Login">Login</a>
+        </li>
+        
+         <li class="nav-item">
+          <a class="nav-link" href="/Registration">Registration</a>
+        </li>
+        
+        {% else %}
+        <li class="nav-item">
+          <a class="nav-link" href="/logout">logout</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/Create">Create</a>
+        </li>
+        {% endif %}
+
+      </ul>
+    </div>
+  </div>
+</nav>
+
+{% for blog in new_blog  %}
+<div class="card my-5 mx-5"  style="width: 18rem;">
+  <h2>{{user.username}}</h2>
+  <div class="card-body">
+    <h5 class="card-Title">{{blog.Title}}</h5>
+    <p class="card-Text">{{blog.Description}}</p>
+    <a href="/somewhere" class="btn btn-primary">Go somewhere</a>
+  </div>
+</div>
+{% endfor %}
+
+  
+</body>
+</html>
